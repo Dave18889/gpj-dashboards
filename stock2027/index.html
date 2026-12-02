@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPJ 2027 Stock Forecast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>GPJ 2027 Stock Forecast</h1>
+      <div class="subtitle"><span class="live-dot" id="liveDot"></span><span id="subtitleText">Loading&hellip;</span></div>
+    </div>
+    <div class="header-controls">
+      <a class="header-btn" href="/index.html">&larr; All Years</a>
+      <button class="header-btn" id="usdToggle">Show in USD</button>
+      <button class="header-btn" id="refreshBtn">Refresh now</button>
+    </div>
+  </header>
+
+  <div class="tabs" id="tabs"></div>
+
+  <div class="controls-bar">
+    <label class="overage-control" for="overageInput">
+      Badge overage
+      <input type="number" id="overageInput" min="0" max="200" step="1" value="10"> %
+    </label>
+    <div class="overage-presets" id="overagePresets"></div>
+    <div class="controls-note">
+      Added on top of the attendee forecast for badge (hard card) rows only &mdash; consumables, lanyards and shipping
+      use the sheet's figures as they are. Saved in this browser only.
+    </div>
+  </div>
+
+  <div class="region-summary" id="summary"></div>
+
+  <div class="search-row">
+    <div class="search-box"><input type="text" id="searchInput" placeholder="Filter items or suppliers&hellip;" autocomplete="off"></div>
+    <div class="result-count" id="resultCount"></div>
+    <button class="export-btn" id="exportBtn">Export CSV</button>
+  </div>
+
+  <div id="content"></div>
+  <div class="empty" id="emptyState" style="display:none;">No matching items &mdash; try a different filter.</div>
+
+  <footer>
+    Parsed live from the 2027 Stock Tracker Google Sheet. <b>Forecast</b> is the sheet's Forecast Quantity (badges come
+    from the conference attendee forecast). <b>Overage</b> is the percentage set above, applied to badge rows only and
+    rounded up. <b>Remaining</b> is the sheet's Remaining Stock column. <b>Total required</b> = forecast + overage &minus;
+    remaining (never below zero), and <b>Order cost</b> = total required &times; the sheet's unit price, converted to the
+    region's currency (or USD) with the sheet's peg rates. Items marked "No Longer Required" are shown greyed out and left
+    out of totals. Refreshes automatically every 60 seconds.
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

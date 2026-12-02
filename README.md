@@ -45,6 +45,7 @@ Before deploying, add these in the project settings (or after, under
 | `SPREADSHEET_ID_2026` | `1lMx9A-CVvae7iIinprtdVoE47N6FBf2ibDGuCUuevmc` |
 | `SPREADSHEET_ID_2027` | `1_9iyAS18fYZTlY45AcSU2AdxtkKt_axpw5DnqKg0zHM` |
 | `SPREADSHEET_ID_STOCK_2026` | `1R8Imdku0rMvWfd66ZKBafRZmnL1x0S-FAWstRLBK-QE` |
+| `SPREADSHEET_ID_STOCK_2027` | the ID of the 2027 Stock Tracker Google Sheet |
 | `SPREADSHEET_ID_SHIPPING_NA` | `1hpTWfxspIxUEP2fVjBOAZHgElKL8zINtFSHHb8OA1OY` |
 
 Note the names — each sheet gets its own `SPREADSHEET_ID_...` variable, since one
@@ -95,17 +96,21 @@ repos — everything they did now lives here.
 │   ├── index.html / style.css / app.js
 ├── stock2026/
 │   ├── index.html / style.css / app.js
+├── stock2027/
+│   ├── index.html / style.css / app.js
 ├── shippingNA/
 │   ├── index.html / style.css / app.js
 ├── api/
 │   ├── 2026/te-forecast.js         # Reads the 2026 T&E sheet
 │   ├── 2027/te-forecast.js         # Reads the 2027 T&E sheet
 │   ├── stock2026/data.js           # Reads the 2026 Stock Tracker sheet
+│   ├── stock2027/data.js           # Reads the 2027 Stock Tracker sheet
 │   └── shippingNA/data.js          # Reads the NA Shipping sheet (+ 2026 T&E for names)
 ├── lib/
 │   ├── 2026/sheets.js, parse.js      # 2026 T&E parsing logic
 │   ├── 2027/sheets.js, parse.js      # 2027 T&E parsing logic
 │   ├── stock2026/sheets.js, parse.js # 2026 Stock Tracker parsing logic
+│   ├── stock2027/sheets.js, parse.js # 2027 Stock Tracker parsing logic
 │   └── shippingNA/sheets.js, parse.js # NA Shipping parsing logic
 ├── server.js                           # Optional local dev (all four)
 ├── middleware.js                         # Optional shared password
@@ -116,3 +121,24 @@ Each dashboard is a fully separate set of files, so adding the 2027 Stock
 Forecast later is the same pattern as everything else here: a new
 `stock2027` folder, a new `api/stock2027/data.js`, a new
 `SPREADSHEET_ID_STOCK_2027` variable — nothing existing needs to change.
+
+---
+
+## 2027 Stock Forecast
+
+`/stock2027` reads the 2027 Stock Tracker Google Sheet, which needs two tabs:
+
+- **2027 Stock Tracker** — one row per region + supplier + item, with a header row
+  starting `STATUS`. Columns are matched by header name, so the dashboard needs
+  `REGION`, `SUPPLIER`, `ITEM`, `Forecast Quantity`, `Remaining Stock`,
+  `Forecast Unit Price`, `Invoice Currency` and `Region Currency` (plus `STATUS`).
+  Region header rows, `Total` rows and `Summary` rows are skipped automatically.
+- **2026 PEG RATES** — currency code in column A, X-to-USD rate in column C.
+
+If either tab is renamed, set `STOCK_2027_TRACKER_TAB` / `STOCK_2027_PEG_TAB` in
+Vercel to the new names.
+
+The dashboard works out, per item: total required = forecast + overage −
+remaining stock (never below zero), and order cost = total required × unit
+price. The overage % is set on the dashboard itself, applies to badge (hard card)
+rows only, and is remembered per browser — it isn't written back to the sheet.
