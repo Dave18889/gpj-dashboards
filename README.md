@@ -105,7 +105,7 @@ repos — everything they did now lives here.
 │   ├── 2027/te-forecast.js         # Reads the 2027 T&E sheet
 │   ├── stock2026/data.js           # Reads the 2026 Stock Tracker sheet
 │   ├── stock2027/data.js           # Reads the 2027 Stock Tracker sheet
-│   └── shippingNA/data.js          # Reads the NA Shipping sheet (+ 2026 T&E for names)
+│   └── shippingNA/data.js          # Reads the Shipping sheet: Sheet1 (2026 NA) + 2027 tab (NA + India), T&E sheets for names
 ├── lib/
 │   ├── 2026/sheets.js, parse.js      # 2026 T&E parsing logic
 │   ├── 2027/sheets.js, parse.js      # 2027 T&E parsing logic
@@ -142,3 +142,15 @@ The dashboard works out, per item: total required = forecast + overage −
 remaining stock (never below zero), and order cost = total required × unit
 price. The overage % is set on the dashboard itself, applies to badge (hard card)
 rows only, and is remembered per browser — it isn't written back to the sheet.
+
+---
+
+## Shipping dashboard — 2027 tab
+
+`/shippingNA` now has a 2026 / 2027 switch (bookmark `/shippingNA/#2027` to open on
+2027). The 2027 view reads the **2027** tab of the Shipping Estimates sheet: a header
+row containing `2027 Conference`, with `Region`, `2026 Conference`, `2026 Shipping`,
+`2026 Basis`, `2027 Estimate`, `Currency`, `2027 Estimate (USD)` and `Source` columns
+(matched by name). Rows whose Region contains "TOTAL" are skipped; totals are
+recomputed on the page. If the tab is ever renamed, set `SHIPPING_2027_TAB` in Vercel.
+No new environment variables are needed otherwise.

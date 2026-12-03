@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GPJ North America Shipping</title>
+<title>GPJ Shipping Costs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -12,7 +12,7 @@
 <div class="wrap">
   <header>
     <div>
-      <h1>GPJ North America Shipping</h1>
+      <h1>GPJ Shipping Costs</h1>
       <div class="subtitle" id="subtitle"><span class="live-dot" id="liveDot"></span><span id="subtitleText">Loading&hellip;</span></div>
     </div>
     <div class="header-controls">
@@ -21,29 +21,40 @@
     </div>
   </header>
 
-  <div class="summary-row" id="summaryRow"></div>
-
-  <div class="table-scroll">
-    <table id="shippingTable">
-      <thead>
-        <tr>
-          <th class="item-col">Conference</th>
-          <th>2025 Actuals</th>
-          <th>Original Estimate</th>
-          <th>Updated Estimate / Actual</th>
-          <th>Delta</th>
-        </tr>
-      </thead>
-      <tbody id="shippingBody"></tbody>
-    </table>
+  <div class="year-tabs" id="yearTabs">
+    <button class="year-tab active" data-year="2026">2026 <span>North America</span></button>
+    <button class="year-tab" data-year="2027">2027 <span>North America + India</span></button>
   </div>
 
+  <div class="summary-row" id="summaryRow"></div>
+
+  <div id="view2026">
+    <div class="table-scroll">
+      <table id="shippingTable">
+        <thead>
+          <tr>
+            <th class="item-col">Conference</th>
+            <th>2025 Actuals</th>
+            <th>Original Estimate</th>
+            <th>Updated Estimate / Actual</th>
+            <th>Delta</th>
+          </tr>
+        </thead>
+        <tbody id="shippingBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="view2027" style="display:none;"></div>
+
   <footer>
-    Parsed live from the "Gartner NA Shipping Estimates" Google Sheet. Conference names are cross-referenced from
-    the 2026 NA T&amp;E tab where the codes match. <b>Delta</b> is Updated minus Original — shown in red when
-    shipping came in over the original estimate, and green when it came in under. A blank 2025 Actuals figure
-    means that conference is new this year, with nothing to compare against. Figures refresh automatically every
-    30 seconds.
+    Parsed live from the "Gartner NA Shipping Estimates" Google Sheet. <b>2026</b> comes from the Sheet1 tab: Delta is
+    Updated minus Original, red when shipping came in over the original estimate and green when under; a blank 2025
+    Actuals figure means the conference was new that year. <b>2027</b> comes from the 2027 tab: each conference's
+    estimate starts from its 2026 shipping cost (North America from Sheet1, India from the 2026 GPJ India invoices),
+    and <b>vs 2026</b> shows where the 2027 estimate has been changed from that starting point. India figures are in
+    rupees, with a USD equivalent at the sheet's peg rate. Conference names are cross-referenced from the T&amp;E
+    Forecast sheets where the codes match. Figures refresh automatically every 30 seconds.
   </footer>
 </div>
 
